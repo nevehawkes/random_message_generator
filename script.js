@@ -22,6 +22,29 @@ const messageData = {
 const getRandomElement = (arr) => {
     return arr[Math.floor(Math.random() * arr.length)];
 }
-console.log(getRandomElement(messageData.beginnings))
-console.log(getRandomElement(messageData.middles))
-console.log(getRandomElement(messageData.endings))
+//console.log(getRandomElement(messageData.beginnings))
+//console.log(getRandomElement(messageData.middles))
+//console.log(getRandomElement(messageData.endings))
+
+//Generator function using loop and switch
+const generateMessage = () => {
+    let finalMessage = "";
+    //Loop through the arrays
+    for (let phrase in messageData) {
+        let randomPhrase = getRandomElement(messageData[phrase]);
+        switch (phrase) {
+            case "beginnings":
+            finalMessage += randomPhrase + " "; //beginning will start the message
+            break;
+            case "middles":
+            finalMessage += randomPhrase + " "; //middle follows on from beginning
+            case "endings":
+            finalMessage += randomPhrase + " "; //ending finishes the message
+            break;
+            default:
+            finalMessage += randomPhrase + " "; //default incase new array is added
+        }
+    }
+    console.log(finalMessage.trim());
+}
+console.log(generateMessage());
