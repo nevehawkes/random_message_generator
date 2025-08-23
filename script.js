@@ -17,3 +17,11 @@ const messageData = {
         "- slay the day!"
     ]
 };
+
+//function to get a random element
+const getRandomElement = (arr) => {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+console.log(getRandomElement(messageData.beginnings))
+console.log(getRandomElement(messageData.middles))
+console.log(getRandomElement(messageData.endings))
